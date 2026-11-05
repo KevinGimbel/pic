@@ -71,9 +71,23 @@ pic --session 019ecbc6-4f58-7bac-acb4-5ef04a3edeb9
 ./run-pi-podman.sh --volume /path/to/other:/volumes/other --help
 ```
 
+### Easier invocation
+
+#### Symlink
+
+Just create a symlink to some place in `$PATH`, for example:
+
+```sh
+$ ln -s $(pwd)/pic $HOME/.local/bin/pic
+# Or to use pi as command
+$ ln -s $(pwd)/pic $HOME/.local/bin/pi
+```
+
+This way `pi` or `pic` can be invoked from anywhere.
+
 ### Alias
 
-Create an alias for simpler invocation:
+Alternatively, you can create an alias the the script:
 
 ```bash
 # in .bashrc, .zshrc, or the equivalent for your shell
@@ -246,3 +260,10 @@ Adjust according to your setup. The important bits are:
 #### What about llama.cpp/vllm/OtherToolHere ?
 
 Feel free to contribute a guide. I only document what I'm using. 😁
+
+### How do I use pic with `atuin threads`?
+
+- Use a release after 2026-11-05
+- Setup the symlink for the `pic` executable
+
+Now `atuin threads resume 9ac12161 --in pi` works as expected.

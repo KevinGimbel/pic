@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# This file can be linked into PATH to get an "pic" executable
+# for example to be used with `atuin threads` or other tools that
+# expect a real binary instead of a alias.
+# See README.md for more info
+
+# Get the directory based on the symlink
+PIC_DIR=$(dirname "$(realpath "${BASH_SOURCE[0]}")")
+
+# Run the script and pass all arguments down
+# --allow-host-network is my default as I am using web search
+$PIC_DIR/run-pi-podman.sh --allow-host-network "$@"

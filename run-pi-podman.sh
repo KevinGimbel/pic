@@ -149,6 +149,7 @@ podman run --rm -it \
   --cpus=4 \
   --ulimit nofile=1024:1024 \
   --ulimit nproc=512:512 \
+  --volume "$HOME/.pi/agent/sessions:/home/node/.pi/agent/sessions:rw,nodev,nosuid,noexec" \
   --volume "$AGENT_VOLUME:/home/node/.pi/agent:rw,nodev,nosuid,noexec" \
   --volume "$PWD:/workspace:rw,nodev,nosuid" \
   "${PODMAN_ARGS[@]}" \
