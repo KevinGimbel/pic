@@ -1,6 +1,6 @@
-FROM node:26-trixie-slim
+FROM node:26.15-trixie-slim
 
-ENV PI_VERSION="1.5.0"
+ENV PI_VERSION="1.10.0"
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     bash \
