@@ -1,4 +1,4 @@
-FROM node:26.15-trixie-slim
+FROM node:26.15.1-trixie-slim
 
 ENV PI_VERSION="1.10.0"
 
